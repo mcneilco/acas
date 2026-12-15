@@ -36,6 +36,16 @@ describe "Server Utiilty Function Tests", ->
 				assert.deepEqual json, []
 				done()
 
+		it "should return a string message when the request fails", (done) ->
+			servUtilities.requestAdapter = (options, callback) ->
+				callback new Error("connect ECONNREFUSED"), undefined, undefined
+
+			servUtilities.getFromACASServerInternalPreserveResponseStatus "http://example.test/down", (statusCode, json) ->
+				assert.equal statusCode, 500
+				assert.equal json.error, true
+				assert.equal json.message, "connect ECONNREFUSED"
+				done()
+
 	describe "File Value filtering", ->
 		describe "get fileValues from thing", ->
 			before (done) ->

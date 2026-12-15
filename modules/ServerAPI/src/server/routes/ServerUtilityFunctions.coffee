@@ -301,7 +301,7 @@ exports.getFromACASServerInternalPreserveResponseStatus = (baseurl, callback) ->
 			console.log 'got ajax error'
 			console.log error
 			console.log json
-			callback 500, {error: true, message:error}
+			callback 500, {error: true, message: error?.message ? String(error)}
 	)
 
 exports.getRestrictedEntityFromACASServer = (baseurl, username, projectStateType, projectStateKind, resp) ->
