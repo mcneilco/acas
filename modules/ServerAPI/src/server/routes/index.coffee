@@ -114,7 +114,6 @@ exports.toPrint = (req, res, moduleLaunchParams) ->
 			testMode: false
 			moduleLaunchParams: if moduleLaunchParams? then moduleLaunchParams else null
 			deployMode: global.deployMode
-			loggingToMongo: config.all.logging.usemongo
 		controller: controllerName
 
 exports.index = (req, res, moduleLaunchParams) ->
@@ -144,7 +143,6 @@ exports.index = (req, res, moduleLaunchParams) ->
 			testMode: false
 			moduleLaunchParams: if moduleLaunchParams? then moduleLaunchParams else null
 			deployMode: global.deployMode
-			loggingToMongo: config.all.logging.usemongo
 
 
 exports.specRunner = (req, res) ->

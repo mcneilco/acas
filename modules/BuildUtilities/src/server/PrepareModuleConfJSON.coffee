@@ -123,4 +123,6 @@ processTypesAndKinds = ->
 			console.log "no "+typeOrKind+" to save"
 	console.log "done adding types and kinds"
 
-processTypesAndKinds()
+processTypesAndKinds().catch (err) ->
+	console.error "PrepareModuleConfJSON failed:", err
+	process.exit 1

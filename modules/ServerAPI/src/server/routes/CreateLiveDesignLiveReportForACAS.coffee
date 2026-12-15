@@ -229,15 +229,7 @@ exports.writeLiveReportContentToCSVByExperimentName = (req, resp) ->
 exports.writeLiveReportContentToCSVByExperimentNameInternal = (experimentName, stripHTML, deleteLiveReport, callback) ->
   exports.getLiveReportContentByExperimentNameInternal experimentName, stripHTML, deleteLiveReport, (content) =>
     if content?
-      fs = require 'fs'
-      path = require 'path'
-      os = require 'os'
-      makeTempFile = ->
-        filePath = path.join(os.tmpdir(), 'acas-' + Date.now() + '-' + Math.random().toString(36).slice(2))
-        fs.writeFileSync filePath, ''
-        path: filePath
-        writeFile: (data, callback) -> fs.writeFile filePath, data, callback
-      tempFile = makeTempFile()
+      tempFile = serverUtilityFunctions.makeTempFile()
       tempFile.writeFile content, (err) =>
         if err?
           console.error err

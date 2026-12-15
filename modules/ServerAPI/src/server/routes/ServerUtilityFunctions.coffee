@@ -69,6 +69,19 @@ exports.promisifyRequestStatusResponse = (fun, args) ->
 		)
 	return await exports.promiseifyCatch(fun, args)
 
+# Create an empty, private temp file (replaces the 'temporary' package).
+# 'wx' fails instead of following a pre-existing file or symlink at the path; mode 0600
+# keeps request bodies readable only by the ACAS user. Callers own the file's lifetime.
+exports.makeTempFile = ->
+	fs = require 'fs'
+	os = require 'os'
+	crypto = require 'crypto'
+	filePath = path.join(os.tmpdir(), 'acas-' + crypto.randomBytes(12).toString('hex'))
+	fs.closeSync fs.openSync(filePath, 'wx', 0o600)
+	path: filePath
+	writeFile: (data, callback) -> fs.writeFile filePath, data, callback
+	readFile: (options, callback) -> fs.readFile filePath, options, callback
+
 exports.runRFunction_HIDDEN = (request, rScript, rFunction, returnFunction, preValidationFunction) ->
 	config = require '../conf/compiled/conf.js'
 	serverUtilityFunctions = require './ServerUtilityFunctions.js'
@@ -92,18 +105,10 @@ exports.runRFunction_HIDDEN = (request, rScript, rFunction, returnFunction, preV
 		return
 
 	exec = require('child_process').exec
-	fs = require 'fs'
-	os = require 'os'
-	makeTempFile = ->
-		filePath = path.join(os.tmpdir(), 'acas-' + Date.now() + '-' + Math.random().toString(36).slice(2))
-		fs.writeFileSync filePath, ''
-		path: filePath
-		writeFile: (data, callback) -> fs.writeFile filePath, data, callback
-		readFile: (options, callback) -> fs.readFile filePath, options, callback
 
-	rCommandFile = makeTempFile()
-	requestJSONFile = makeTempFile()
-	stdoutFile = makeTempFile()
+	rCommandFile = exports.makeTempFile()
+	requestJSONFile = exports.makeTempFile()
+	stdoutFile = exports.makeTempFile()
 	requestJSONFile.writeFile JSON.stringify(request.body), =>
 
 		rCommand = 'tryCatch({ '
