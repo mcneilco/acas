@@ -223,30 +223,8 @@ client.moduleMenus.fastUserSwitchingChangeUserRoles=false
 client.deployMode=Prod
 
 # Settings for the logging service
-#
-# SETTING-TYPE:	PLUMBING
-# ON-THE-FLY:	FALSE
-# OPTIONAL:		TRUE
-# DEFAULT:		NA
-#
-# Example: server.logging.database=acas_logging_Dev
-#
-logging.database=acas_logging_${client.deployMode}
-
-# Settings for the logging service
-# Specify if the winston logger should use mongodb to store logs.
-# If this is false, logs will be saved to a flat file
-# SETTING-TYPE:	PLUMBING
-# ON-THE-FLY:	FALSE
-# OPTIONAL:		TRUE
-# DEFAULT:		NA
-#
-#
-logging.usemongo=false
-
-# Settings for the logging service
-# Specify if the winston logger should use mongodb to store logs.
-# If this is false, logs will be saved to a flat file
+# Logs are written to the flat file acas.log (served at /api/logFile).
+# MongoDB logging (logging.usemongo, logging.database) has been removed.
 # SETTING-TYPE:	PLUMBING
 # ON-THE-FLY:	FALSE
 # OPTIONAL:		TRUE
@@ -254,9 +232,6 @@ logging.usemongo=false
 #
 #
 logging.logtoconsole=true
-
-# todo add options for using flat file instead of mongo
-# printing out to console.log
 
 server.database.name=acas
 server.database.schema=acas

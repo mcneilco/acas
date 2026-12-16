@@ -229,9 +229,7 @@ exports.writeLiveReportContentToCSVByExperimentName = (req, resp) ->
 exports.writeLiveReportContentToCSVByExperimentNameInternal = (experimentName, stripHTML, deleteLiveReport, callback) ->
   exports.getLiveReportContentByExperimentNameInternal experimentName, stripHTML, deleteLiveReport, (content) =>
     if content?
-      fs = require 'fs'
-      Tempfile = require 'temporary/lib/file'
-      tempFile =  new Tempfile
+      tempFile = serverUtilityFunctions.makeTempFile()
       tempFile.writeFile content, (err) =>
         if err?
           console.error err
