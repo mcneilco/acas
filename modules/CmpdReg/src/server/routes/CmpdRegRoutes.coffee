@@ -61,6 +61,7 @@ exports.setupRoutes = (app, loginRoutes) ->
 	app.post '/api/cmpdReg/renderMolStructureBase64', loginRoutes.ensureAuthenticated, exports.renderMolStructureBase64CmpdReg
 
 _ = require 'underscore'
+{ Readable } = require 'stream'
 config = require '../conf/compiled/conf.js'
 serverUtilityFunctions = require './ServerUtilityFunctions.js'
 request = serverUtilityFunctions.requestAdapter
@@ -897,7 +898,8 @@ exports.exportLotToSDF = (req, resp) ->
 			"content-disposition": "inline;filename=\"#{req.params.lotCorpName}.sdf\"",
 			"content-type": response.headers.get('content-type'),        
 		})
-		response.body.pipe(resp);
+		# Convert Web Streams ReadableStream (global fetch) to a Node.js stream
+		Readable.fromWeb(response.body).pipe(resp)
 	catch err
 		console.log "Error calling service: " + err
 		resp.statusCode = 500
